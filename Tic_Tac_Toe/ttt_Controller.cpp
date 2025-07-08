@@ -1,0 +1,44 @@
+#include "pch.h"
+#include "ttt_Controller.h"
+#include "Tic_Tac_ToeDlg.h"
+#include "ttt_Model.h"
+/*
+	- Punktestand (gepseichert!)
+	- Speicherung wenn Fenster geschlossen (JSON und nlohmann)
+	- Menü am Anfang -> Spiel Laden [Marvin vs Altan] oder Neues Spiel (neuer Dialog)
+	- Anstatt Spieler 1 und Spieler 2, Namenseingabe
+
+	Kleine Powerpoint Unterschiede zu Modell und Praxis xD
+*/
+
+
+namespace Controller
+
+{
+	TicTacToe::TicTacToe(const CTicTacToeDlg* const view, Model::TicTacToeData* const model) :
+		m_view{ view },
+		m_model{ model }
+	{
+	}
+	void TicTacToe::OnBnClickedButton(int x, int y) const
+	{
+		if (m_model->buttons[x][y] != 0) { return; }
+
+		m_view->SetButtonText(x, y, m_model->getCurrentPlayerFigure());
+		m_model->play_move(x, y);
+
+		if (m_model->check_win()) 
+		{
+			m_view->win(m_model->getCurrentPlayerFigureForWinDraw());
+			m_model->reset_model();
+			m_view->reset_view();
+		}
+		else if (m_model->check_draw())
+		{
+			m_view->draw();
+			m_model->reset_model();
+			m_view->reset_view();
+		}
+		m_model->change_player();
+	}
+}
