@@ -6,7 +6,7 @@
 using json = nlohmann::json;
 /*
 	done - Punktestand (gepseichert!)
-	- Speicherung wenn Fenster geschlossen (JSON und nlohmann)
+	done - Speicherung wenn Fenster geschlossen (JSON und nlohmann)
 	- Menü am Anfang -> Spiel Laden [Marvin vs Altan] oder Neues Spiel (neuer Dialog)
 	- Anstatt Spieler 1 und Spieler 2, Namenseingabe
 	done Kleine Powerpoint Unterschiede zu Modell und Praxis xD

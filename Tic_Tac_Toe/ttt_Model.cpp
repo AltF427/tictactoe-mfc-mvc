@@ -88,20 +88,21 @@ namespace Model
 
 
 	void TicTacToeData::fill_json() {
+		json row = json::array();
+
 		json game_data = {
 			{"button_pressed", button_pressed},
 			{"current_player", current_player},
 			{"player_1_points", player_1_points},
 			{"player_2_points", player_2_points},
-			{"buttons", json::array()} // Initialize an empty array for buttons
+			{"buttons", json::array()} 
 		};
 
 		for (size_t x = 0; x < buttons.size(); ++x) {
-			json row = json::array(); 
 			for (size_t y = 0; y < buttons.size(); ++y) {
-				row.push_back(buttons[x][y]); // Add each button value to the row
+				row.push_back(buttons[x][y]); 
 			}
-			game_data["buttons"].push_back(row); // Add the completed row to the buttons array
+			game_data["buttons"].push_back(row); 
 		}
 		std::ofstream output_file("save_game.json");
 		output_file << game_data.dump(4);
