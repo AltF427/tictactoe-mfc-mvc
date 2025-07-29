@@ -47,13 +47,16 @@ public:
 	afx_msg void OnBnClickedButton7();
 	afx_msg void OnBnClickedButton8();
 	afx_msg void OnBnClickedButton9();
-
-
 	void setController(const Controller::TicTacToe* controller);
+	afx_msg void OnBnClickedOk2();
+
+
+	void set_score(int player_1_points, int player_2_points) const;
+
 private:
 	CButton* m_buttons[3][3] = { nullptr };
 	const Controller::TicTacToe* m_controller{ nullptr };
 
 
-public:
+	
 };

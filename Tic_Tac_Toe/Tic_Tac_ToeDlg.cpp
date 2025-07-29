@@ -8,11 +8,11 @@
 #include "Tic_Tac_ToeDlg.h"
 #include "afxdialogex.h"
 #include "ttt_Model.h"
+#include "ttt_Controller.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif
-#include "ttt_Controller.h"
 
 // CAboutDlg-Dialogfeld für Anwendungsbefehl "Info"
 
@@ -76,6 +76,7 @@ BEGIN_MESSAGE_MAP(CTicTacToeDlg, CDialogEx)
 	ON_BN_CLICKED(IDC_BUTTON7, &CTicTacToeDlg::OnBnClickedButton7)
 	ON_BN_CLICKED(IDC_BUTTON8, &CTicTacToeDlg::OnBnClickedButton8)
 	ON_BN_CLICKED(IDC_BUTTON9, &CTicTacToeDlg::OnBnClickedButton9)
+	ON_BN_CLICKED(IDOK2, &CTicTacToeDlg::OnBnClickedOk2)
 END_MESSAGE_MAP()
 
 
@@ -119,6 +120,7 @@ BOOL CTicTacToeDlg::OnInitDialog()
 	m_buttons[2][0] = (CButton*)GetDlgItem(IDC_BUTTON7);
 	m_buttons[2][1] = (CButton*)GetDlgItem(IDC_BUTTON8);
 	m_buttons[2][2] = (CButton*)GetDlgItem(IDC_BUTTON9);
+	set_score(0,0);
 	return TRUE;  // TRUE zurückgeben, wenn der Fokus nicht auf ein Steuerelement gesetzt wird
 }
 
@@ -173,6 +175,7 @@ HCURSOR CTicTacToeDlg::OnQueryDragIcon()
 
 void CTicTacToeDlg::SetButtonText(int x, int y, std::wstring_view text) const
 {
+
 	m_buttons[x][y]->SetWindowText(text.data());
 }
 void CTicTacToeDlg::win(std::wstring_view current_player)const
@@ -188,11 +191,16 @@ void CTicTacToeDlg::reset_view()const
 {
 	for (size_t i = 0; i < 3; i++) {
 		for (size_t j = 0; j < 3; j++) {
-			SetButtonText(i, j, L"button");
+			SetButtonText(i, j, L"");
 		}
 	}
 }
 
+void CTicTacToeDlg::set_score(int player_1_points, int  player_2_points)const
+{
+
+	GetDlgItem(IDC_STATIC1)->SetWindowText((L"Spieler 1 Punkte: " + std::to_wstring(player_1_points) + L"  Spieler 2 Punkte: " + std::to_wstring(player_2_points)).c_str());
+}
 
 void CTicTacToeDlg::OnBnClickedButton1() { m_controller->OnBnClickedButton(0, 0); }
 void CTicTacToeDlg::OnBnClickedButton2() { m_controller->OnBnClickedButton(0, 1); }
@@ -212,3 +220,11 @@ void CTicTacToeDlg::setController(const Controller::TicTacToe* const controller)
 
 
 
+
+
+void CTicTacToeDlg::OnBnClickedOk2()
+{
+	m_controller->on_clicked_save_button();
+	std::wstring message = L" Spiel Gespeichert";
+	AfxMessageBox(message.c_str());
+}
