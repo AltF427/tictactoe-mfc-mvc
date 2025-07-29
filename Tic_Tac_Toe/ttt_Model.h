@@ -10,7 +10,7 @@ namespace Model
 		int player_1_points = 0;
 		int player_2_points = 0;
 		int current_player = 1;
-		std::array<std::array<int, 3>, 3> buttons; // todo std::array
+		std::array<std::array<int, 3>, 3> buttons; 
 		int button_pressed = 0;
 		void change_player();
 		void play_move(int x, int y);
