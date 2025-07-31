@@ -8,6 +8,7 @@
 #include "Tic_Tac_ToeDlg.h"
 #include "ttt_Controller.h"
 #include "ttt_Model.h"
+#include "ttt_menue.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -35,64 +36,47 @@ CTicTacToeApp::CTicTacToeApp()
 CTicTacToeApp theApp;
 
 
-// CTicTacToeApp-Initialisierung
-
 BOOL CTicTacToeApp::InitInstance()
 {
-	CWinApp::InitInstance();
+    CWinApp::InitInstance();
+    CShellManager *pShellManager = new CShellManager;
+    CMFCVisualManager::SetDefaultManager(RUNTIME_CLASS(CMFCVisualManagerWindows));
 
+    SetRegistryKey(_T("Vom lokalen Anwendungs-Assistenten generierte Anwendungen"));
 
-	// Shell-Manager erstellen, falls das Dialogfeld
-	// Shellbaumansicht- oder Shelllistenansicht-Steuerelemente enthält.
-	CShellManager *pShellManager = new CShellManager;
+    ttt_menue view2;  // Menü-Dialog instanziieren
+    m_pMainWnd = &view2;
 
-	//Visuellen Manager "Windows Native" aktivieren, um Designs für MFC-Steuerelemente zu aktivieren
-	CMFCVisualManager::SetDefaultManager(RUNTIME_CLASS(CMFCVisualManagerWindows));
+    INT_PTR nResponse = view2.DoModal(); // Menü-Dialog anzeigen
 
-	// Standardinitialisierung
-	// Wenn Sie diese Funktionen nicht verwenden und die Größe
-	// der ausführbaren Datei verringern möchten, entfernen Sie
-	// die nicht erforderlichen Initialisierungsroutinen.
-	// Ändern Sie den Registrierungsschlüssel, unter dem Ihre Einstellungen gespeichert sind.
-	// TODO: Ändern Sie diese Zeichenfolge entsprechend,
-	// z.B. zum Namen Ihrer Firma oder Organisation.
-	SetRegistryKey(_T("Vom lokalen Anwendungs-Assistenten generierte Anwendungen"));
+    // Überprüfen Sie die Rückgabe des Menü-Dialogs
+    if (nResponse == IDOK)
+    {
+      /*  CTicTacToeDlg view;
+        Model::TicTacToeData model{};
+        Controller::TicTacToe controller(&view, &model);
+        view.setController(&controller);
 
-	CTicTacToeDlg view;
-	Model::TicTacToeData model{};
-	Controller::TicTacToe controller(&view, &model);
-	view.setController(&controller);
-	m_pMainWnd = &view;
-	INT_PTR nResponse = view.DoModal();
-	if (nResponse == IDOK)
-	{
-		// TODO: Fügen Sie hier Code ein, um das Schließen des
-		//  Dialogfelds über "OK" zu steuern
-	}
-	else if (nResponse == IDCANCEL)
-	{
-		// TODO: Fügen Sie hier Code ein, um das Schließen des
-		//  Dialogfelds über "Abbrechen" zu steuern
-		
-	}
-	else if (nResponse == -1)
-	{
-		TRACE(traceAppMsg, 0, "Warnung: Fehler bei der Dialogfelderstellung, unerwartetes Beenden der Anwendung.\n");
-		TRACE(traceAppMsg, 0, "Warnung: Wenn Sie MFC-Steuerelemente im Dialogfeld verwenden, ist #define _AFX_NO_MFC_CONTROLS_IN_DIALOGS nicht möglich.\n");
-	}
+        view.DoModal();*/
+    }
+    else if (nResponse == IDCANCEL)
+    {
+        // Abbrechen-Logik hier, falls notwendig
+    }
+    else if (nResponse == -1)
+    {
+        TRACE(traceAppMsg, 0, "Warnung: Fehler bei der Dialogfelderstellung, unerwartetes Beenden der Anwendung.\n");
+    }
 
-	// Den oben erstellten Shell-Manager löschen.
-	if (pShellManager != nullptr)
-	{
-		delete pShellManager;
-	}
+    // Den oben erstellten Shell-Manager löschen.
+    if (pShellManager != nullptr)
+    {
+        delete pShellManager;
+    }
 
 #if !defined(_AFXDLL) && !defined(_AFX_NO_MFC_CONTROLS_IN_DIALOGS)
-	ControlBarCleanUp();
+    ControlBarCleanUp();
 #endif
 
-	// Da das Dialogfeld geschlossen wurde, FALSE zurückliefern, sodass wir die
-	//  Anwendung verlassen, anstatt das Nachrichtensystem der Anwendung zu starten.
-	return FALSE;
+    return FALSE; // Anwendung verlassen
 }
-

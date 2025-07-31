@@ -48,7 +48,7 @@ public:
 	afx_msg void OnBnClickedButton8();
 	afx_msg void OnBnClickedButton9();
 	void setController(const Controller::TicTacToe* controller);
-	afx_msg void OnBnClickedOk2();
+	afx_msg void on_save_button();
 
 
 	void set_score(int player_1_points, int player_2_points) const;
@@ -59,4 +59,6 @@ private:
 
 
 	
+public:
+	afx_msg void OnBnClickedOk();
 };

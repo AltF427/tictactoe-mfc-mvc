@@ -48,6 +48,9 @@
     <ClInclude Include="ttt_Controller.h">
       <Filter>Quelldateien\Controller</Filter>
     </ClInclude>
+    <ClInclude Include="ttt_menue.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Tic_Tac_Toe.cpp">
@@ -64,6 +67,9 @@
     </ClCompile>
     <ClCompile Include="ttt_Model.cpp">
       <Filter>Quelldateien\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="ttt_menue.cpp">
+      <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
