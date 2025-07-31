@@ -81,14 +81,13 @@ namespace Model
 				buttons[i][j] = 0;
 			}
 		}
-
 	}
 
 
 
 
-	void TicTacToeData::fill_json() {
-		json row = json::array();
+	void TicTacToeData::save_game_data()
+	{
 
 		json game_data = {
 			{"button_pressed", button_pressed},
@@ -99,15 +98,26 @@ namespace Model
 		};
 
 		for (size_t x = 0; x < buttons.size(); ++x) {
+			json row = json::array();
+
 			for (size_t y = 0; y < buttons.size(); ++y) {
 				row.push_back(buttons[x][y]); 
 			}
 			game_data["buttons"].push_back(row); 
 		}
 		std::ofstream output_file("save_game.json");
-		output_file << game_data.dump(4);
+	
 
 	}
-	
-	
+	void TicTacToeData::get_save_game_data()
+	{
+		std::ifstream get_file("save_game.json");
+		json game_data;
+		get_file >> game_data;
+		game_data.at("button_pressed").get_to(button_pressed);
+		game_data.at("current_player").get_to(current_player);
+		game_data.at("player_1_points").get_to(player_1_points);
+		game_data.at("player_2_points").get_to(player_2_points);
+		game_data.at("buttons").get_to(buttons);
+	}
 }

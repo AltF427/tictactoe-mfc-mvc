@@ -76,7 +76,8 @@ BEGIN_MESSAGE_MAP(CTicTacToeDlg, CDialogEx)
 	ON_BN_CLICKED(IDC_BUTTON7, &CTicTacToeDlg::OnBnClickedButton7)
 	ON_BN_CLICKED(IDC_BUTTON8, &CTicTacToeDlg::OnBnClickedButton8)
 	ON_BN_CLICKED(IDC_BUTTON9, &CTicTacToeDlg::OnBnClickedButton9)
-	ON_BN_CLICKED(IDOK2, &CTicTacToeDlg::OnBnClickedOk2)
+	ON_BN_CLICKED(IDOK2, &CTicTacToeDlg::on_save_button)
+	ON_BN_CLICKED(IDOK, &CTicTacToeDlg::OnBnClickedOk)
 END_MESSAGE_MAP()
 
 
@@ -222,9 +223,15 @@ void CTicTacToeDlg::setController(const Controller::TicTacToe* const controller)
 
 
 
-void CTicTacToeDlg::OnBnClickedOk2()
+void CTicTacToeDlg::on_save_button()
 {
 	m_controller->on_clicked_save_button();
 	std::wstring message = L" Spiel Gespeichert";
 	AfxMessageBox(message.c_str());
+}
+
+void CTicTacToeDlg::OnBnClickedOk()
+{
+	// TODO: Fügen Sie hier Ihren Handlercode für Benachrichtigungen des Steuerelements ein.
+	CDialogEx::OnOK();
 }

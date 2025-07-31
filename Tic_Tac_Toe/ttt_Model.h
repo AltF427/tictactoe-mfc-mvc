@@ -19,10 +19,9 @@ namespace Model
 		void reset_model();
 		std::wstring_view  getCurrentPlayerFigure();
 		std::wstring_view  getCurrentPlayerFigureForWinDraw();
-		void fill_json();
+		void save_game_data();
+		void get_save_game_data();
 	};
-
-	
 }
 
 
