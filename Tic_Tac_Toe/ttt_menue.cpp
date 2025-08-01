@@ -51,4 +51,4 @@ void ttt_menue::OnBnClickedNewGame()
     view.setController(&controller);
 
     view.DoModal();
-}
+}//dsda
