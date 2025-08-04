@@ -49,7 +49,7 @@
       <Filter>Quelldateien\Controller</Filter>
     </ClInclude>
     <ClInclude Include="ttt_menue.h">
-      <Filter>Headerdateien</Filter>
+      <Filter>Quelldateien\View</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

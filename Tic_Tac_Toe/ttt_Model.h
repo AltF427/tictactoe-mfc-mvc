@@ -7,6 +7,7 @@ namespace Model
 	class TicTacToeData 
 	{
 	public:
+		json game_data;
 		int player_1_points = 0;
 		int player_2_points = 0;
 		int current_player = 1;

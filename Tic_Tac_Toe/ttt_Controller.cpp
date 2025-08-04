@@ -52,7 +52,7 @@ namespace Controller
 		m_model->get_save_game_data();
 	/*	for
 			for
-		m_view->SetButtonText(x, y, m_model->getCurrentPlayerFigure());	*/ 
+		m_view->SetButtonText(x, y, m_model->game_data.at."buttons[x]"*/ 
 		m_view->set_score(m_model->player_1_points, m_model->player_2_points);
 	}
 }

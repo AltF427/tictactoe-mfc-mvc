@@ -112,7 +112,6 @@ namespace Model
 	void TicTacToeData::get_save_game_data()
 	{
 		std::ifstream get_file("save_game.json");
-		json game_data;
 		get_file >> game_data;
 		game_data.at("button_pressed").get_to(button_pressed);
 		game_data.at("current_player").get_to(current_player);
