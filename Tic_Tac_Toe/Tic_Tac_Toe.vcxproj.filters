@@ -48,7 +48,10 @@
     <ClInclude Include="ttt_Controller.h">
       <Filter>Quelldateien\Controller</Filter>
     </ClInclude>
-    <ClInclude Include="ttt_menue.h">
+    <ClInclude Include="TTT_Menue.h">
+      <Filter>Quelldateien\View</Filter>
+    </ClInclude>
+    <ClInclude Include="set_player_name.h">
       <Filter>Quelldateien\View</Filter>
     </ClInclude>
   </ItemGroup>
@@ -68,7 +71,10 @@
     <ClCompile Include="ttt_Model.cpp">
       <Filter>Quelldateien\Model</Filter>
     </ClCompile>
-    <ClCompile Include="ttt_menue.cpp">
+    <ClCompile Include="TTT_Menue.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="set_player_name.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
   </ItemGroup>

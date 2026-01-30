@@ -30,7 +30,7 @@
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
     <UseOfMfc>Dynamic</UseOfMfc>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
@@ -117,6 +117,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>C:\_Dev\Tic_Tac_Toe\Tic_Tac_Toe\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -185,9 +186,10 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="set_player_name.h" />
     <ClInclude Include="ttt_Controller.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="ttt_menue.h" />
+    <ClInclude Include="TTT_Menue.h" />
     <ClInclude Include="ttt_Model.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Resource.h" />
@@ -196,8 +198,9 @@
     <ClInclude Include="Tic_Tac_ToeDlg.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="set_player_name.cpp" />
     <ClCompile Include="ttt_Controller.cpp" />
-    <ClCompile Include="ttt_menue.cpp" />
+    <ClCompile Include="TTT_Menue.cpp" />
     <ClCompile Include="ttt_Model.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>

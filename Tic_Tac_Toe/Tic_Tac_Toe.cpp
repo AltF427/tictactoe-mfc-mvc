@@ -8,7 +8,7 @@
 #include "Tic_Tac_ToeDlg.h"
 #include "ttt_Controller.h"
 #include "ttt_Model.h"
-#include "ttt_menue.h"
+#include "TTT_Menue.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -44,7 +44,7 @@ BOOL CTicTacToeApp::InitInstance()
 
     SetRegistryKey(_T("Vom lokalen Anwendungs-Assistenten generierte Anwendungen"));
 
-    ttt_menue view2;  // Menü-Dialog instanziieren
+    TTT_Menue view2;  // Menü-Dialog instanziieren
     m_pMainWnd = &view2;
 
     INT_PTR nResponse = view2.DoModal(); // Menü-Dialog anzeigen
@@ -52,12 +52,7 @@ BOOL CTicTacToeApp::InitInstance()
     // Überprüfen Sie die Rückgabe des Menü-Dialogs
     if (nResponse == IDOK)
     {
-      /*  CTicTacToeDlg view;
-        Model::TicTacToeData model{};
-        Controller::TicTacToe controller(&view, &model);
-        view.setController(&controller);
-
-        view.DoModal();*/
+  
     }
     else if (nResponse == IDCANCEL)
     {

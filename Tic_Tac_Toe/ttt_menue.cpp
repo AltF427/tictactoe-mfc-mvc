@@ -7,48 +7,54 @@
 #include "Tic_Tac_ToeDlg.h"
 #include "ttt_Controller.h"
 #include "ttt_Model.h"
-#include "ttt_menue.h"
+#include "TTT_Menue.h"
+#include "set_player_name.h"
 
 // ttt_menue-Dialog
 
-IMPLEMENT_DYNAMIC(ttt_menue, CDialogEx)
+IMPLEMENT_DYNAMIC(TTT_Menue, CDialogEx)
 
-ttt_menue::ttt_menue(CWnd* pParent /*=nullptr*/)
+TTT_Menue::TTT_Menue(CWnd* pParent /*=nullptr*/)
 	: CDialogEx(IDD_MENUE, pParent)
 {
 
 }
 
-ttt_menue::~ttt_menue()
+TTT_Menue::~TTT_Menue()
 {
 }
 
-void ttt_menue::DoDataExchange(CDataExchange* pDX)
+void TTT_Menue::DoDataExchange(CDataExchange* pDX)
 {
 	CDialogEx::DoDataExchange(pDX);
 }
 
 
-BEGIN_MESSAGE_MAP(ttt_menue, CDialogEx)
-	ON_BN_CLICKED(IDC_LOAD, &ttt_menue::OnBnClickedLoad)
-    ON_BN_CLICKED(IDC_NEW_GAME, &ttt_menue::OnBnClickedNewGame)
+BEGIN_MESSAGE_MAP(TTT_Menue, CDialogEx)
+	ON_BN_CLICKED(IDC_LOAD, &TTT_Menue::OnClickedLoadButtom)
+    ON_BN_CLICKED(IDC_NEW_GAME, &TTT_Menue::OnClickedNewGameButton)
 END_MESSAGE_MAP()
 
 
 // ttt_menue-Meldungshandler
 
-void ttt_menue::OnBnClickedLoad()
+void TTT_Menue::OnClickedLoadButtom()
 {
-    m_controller->on_clicke_load_button();
+    StartGame(true);
 
 }
 
-void ttt_menue::OnBnClickedNewGame()
+void TTT_Menue::OnClickedNewGameButton()
 {
+    StartGame(false);
+}
+
+void TTT_Menue::StartGame(bool loadOldGameState)
+{
+
     CTicTacToeDlg view;
     Model::TicTacToeData model{};
     Controller::TicTacToe controller(&view, &model);
-    view.setController(&controller);
-
-    view.DoModal();
+    view.SetController(&controller);
+    controller.StartGame(loadOldGameState);
 }

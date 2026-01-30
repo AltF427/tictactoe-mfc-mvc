@@ -6,23 +6,23 @@ namespace Model
 {
 	class TicTacToeData 
 	{
+		int ButtonCounter = 0;
+		int CurrentPlayer = 1;
 	public:
+		std::string PlayerName1;
+		std::string PlayerName2;
 		json game_data;
-		int player_1_points = 0;
-		int player_2_points = 0;
-		int current_player = 1;
-		std::array<std::array<int, 3>, 3> buttons; 
-		int button_pressed = 0;
-		void change_player();
-		void play_move(int x, int y);
-		bool check_win();
-		bool check_draw();
-		void reset_model();
-		std::wstring_view  getCurrentPlayerFigure();
-		std::wstring_view  getCurrentPlayerFigureForWinDraw();
-		void save_game_data();
-		void get_save_game_data();
+		int Player1PointCounter = 0;
+		int Player2PointCounter = 0;
+		std::array<std::array<size_t, 3>, 3> m_Button; 
+		void ChangePlayer();
+		void PlayMove(size_t x, size_t y);
+		bool CheckWin();
+		bool CheckDraw();
+		void ResetModel();
+		std::string  GetCurrentPlayerFigure();
+		std::string GetCurrentPlayerFigureForWinDraw();
+		void SaveGame();
+		void GetSaveFile();
 	};
 }
-
-

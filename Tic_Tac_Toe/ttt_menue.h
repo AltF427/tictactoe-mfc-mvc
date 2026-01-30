@@ -4,13 +4,13 @@
 
 // ttt_menue-Dialog
 
-class ttt_menue : public CDialogEx
+class TTT_Menue : public CDialogEx
 {
-	DECLARE_DYNAMIC(ttt_menue)
+	DECLARE_DYNAMIC(TTT_Menue)
 
 public:
-	ttt_menue(CWnd* pParent = nullptr);   // Standardkonstruktor
-	virtual ~ttt_menue();
+	TTT_Menue(CWnd* pParent = nullptr);   // Standardkonstruktor
+	virtual ~TTT_Menue();
 
 // Dialogfelddaten
 #ifdef AFX_DESIGN_TIME
@@ -22,8 +22,10 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
-	afx_msg void OnBnClickedLoad();
-	afx_msg void OnBnClickedNewGame();
+	afx_msg void OnClickedLoadButtom();
+	afx_msg void OnClickedNewGameButton();
+	void StartGame(bool loadOldGameState);
+
 private:
 	const Controller::TicTacToe* m_controller{ nullptr };
 };

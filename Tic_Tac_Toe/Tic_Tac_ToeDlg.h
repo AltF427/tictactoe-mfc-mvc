@@ -6,7 +6,6 @@
 
 #include <string>
 #include "ttt_Controller.h"
-
 // CTicTacToeDlg-Dialogfeld
 class CTicTacToeDlg : public CDialogEx
 {
@@ -34,31 +33,31 @@ protected:
 	afx_msg HCURSOR OnQueryDragIcon();
 	DECLARE_MESSAGE_MAP()
 public:
-	void SetButtonText(int x, int y, std::wstring_view text) const;
-	void win(std::wstring_view current_player)const;
-	void draw()const;
-	void reset_view()const;
-	afx_msg void OnBnClickedButton1();
-	afx_msg void OnBnClickedButton2();
-	afx_msg void OnBnClickedButton3();
-	afx_msg void OnBnClickedButton4();
-	afx_msg void OnBnClickedButton5();
-	afx_msg void OnBnClickedButton6();
-	afx_msg void OnBnClickedButton7();
-	afx_msg void OnBnClickedButton8();
-	afx_msg void OnBnClickedButton9();
-	void setController(const Controller::TicTacToe* controller);
-	afx_msg void on_save_button();
+	void SetCharForField(size_t x, size_t y, std::string text) const;
+	void ShowWin(std::string current_player)const;
+	void ShowDraw()const;
+	void ResetView()const;
+	bool ShowNameInputDlg(std::string& name1, std::string& name2) const;
+	afx_msg void OnClickedButtonField1();
+	afx_msg void OnClickedButtonField2();
+	afx_msg void OnClickedButtonField3();
+	afx_msg void OnClickedButtonField4();
+	afx_msg void OnClickedButtonField5();
+	afx_msg void OnClickedButtonField6();
+	afx_msg void OnClickedButtonField7();
+	afx_msg void OnClickedButtonField8();
+	afx_msg void OnClickedButtonField9();
+	void SetController(const Controller::TicTacToe* controller);
+	afx_msg void OnSaveButton();
 
-
-	void set_score(int player_1_points, int player_2_points) const;
+	void UpdateScore(const Model::TicTacToeData &model) const;
 
 private:
-	CButton* m_buttons[3][3] = { nullptr };
+	CButton* v_Button[3][3] = { nullptr };
 	const Controller::TicTacToe* m_controller{ nullptr };
 
 
 	
 public:
-	afx_msg void OnBnClickedOk();
+	
 };

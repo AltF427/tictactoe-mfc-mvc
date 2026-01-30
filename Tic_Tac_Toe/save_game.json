@@ -1,0 +1,25 @@
+{
+    "Spieler_Name_1": "asd",
+    "Spieler_Name_2": "aa",
+    "button_pressed": 3,
+    "buttons": [
+        [
+            1,
+            2,
+            0
+        ],
+        [
+            0,
+            1,
+            0
+        ],
+        [
+            0,
+            0,
+            0
+        ]
+    ],
+    "current_player": 2,
+    "player_1_points": 1,
+    "player_2_points": 0
+}

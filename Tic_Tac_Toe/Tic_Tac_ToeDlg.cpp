@@ -7,8 +7,9 @@
 #include "Tic_Tac_Toe.h"
 #include "Tic_Tac_ToeDlg.h"
 #include "afxdialogex.h"
-#include "ttt_Model.h"
 #include "ttt_Controller.h"
+#include "set_player_name.h"
+#include "ttt_Model.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -56,6 +57,14 @@ CTicTacToeDlg::CTicTacToeDlg(CWnd* pParent /*=nullptr*/)
 	: CDialogEx(IDD_TIC_TAC_TOE_DIALOG, pParent)
 {
 	m_hIcon = AfxGetApp()->LoadIcon(IDR_MAINFRAME);
+	//soll das so???
+	//for (int x = 0; x < 3; ++x) 
+	//{
+	//	for (int y = 0; y < 3; ++y) 
+	//	{
+	//		m_buttons[x][y] = nullptr;
+	//	}
+	//}
 }
 
 void CTicTacToeDlg::DoDataExchange(CDataExchange* pDX)
@@ -67,17 +76,16 @@ BEGIN_MESSAGE_MAP(CTicTacToeDlg, CDialogEx)
 	ON_WM_SYSCOMMAND()
 	ON_WM_PAINT()
 	ON_WM_QUERYDRAGICON()
-	ON_BN_CLICKED(IDC_BUTTON1, &CTicTacToeDlg::OnBnClickedButton1)
-	ON_BN_CLICKED(IDC_BUTTON2, &CTicTacToeDlg::OnBnClickedButton2)
-	ON_BN_CLICKED(IDC_BUTTON3, &CTicTacToeDlg::OnBnClickedButton3)
-	ON_BN_CLICKED(IDC_BUTTON4, &CTicTacToeDlg::OnBnClickedButton4)
-	ON_BN_CLICKED(IDC_BUTTON5, &CTicTacToeDlg::OnBnClickedButton5)
-	ON_BN_CLICKED(IDC_BUTTON6, &CTicTacToeDlg::OnBnClickedButton6)
-	ON_BN_CLICKED(IDC_BUTTON7, &CTicTacToeDlg::OnBnClickedButton7)
-	ON_BN_CLICKED(IDC_BUTTON8, &CTicTacToeDlg::OnBnClickedButton8)
-	ON_BN_CLICKED(IDC_BUTTON9, &CTicTacToeDlg::OnBnClickedButton9)
-	ON_BN_CLICKED(IDOK2, &CTicTacToeDlg::on_save_button)
-	ON_BN_CLICKED(IDOK, &CTicTacToeDlg::OnBnClickedOk)
+	ON_BN_CLICKED(IDC_BUTTON1, &CTicTacToeDlg::OnClickedButtonField1)
+	ON_BN_CLICKED(IDC_BUTTON2, &CTicTacToeDlg::OnClickedButtonField2)
+	ON_BN_CLICKED(IDC_BUTTON3, &CTicTacToeDlg::OnClickedButtonField3)
+	ON_BN_CLICKED(IDC_BUTTON4, &CTicTacToeDlg::OnClickedButtonField4)
+	ON_BN_CLICKED(IDC_BUTTON5, &CTicTacToeDlg::OnClickedButtonField5)
+	ON_BN_CLICKED(IDC_BUTTON6, &CTicTacToeDlg::OnClickedButtonField6)
+	ON_BN_CLICKED(IDC_BUTTON7, &CTicTacToeDlg::OnClickedButtonField7)
+	ON_BN_CLICKED(IDC_BUTTON8, &CTicTacToeDlg::OnClickedButtonField8)
+	ON_BN_CLICKED(IDC_BUTTON9, &CTicTacToeDlg::OnClickedButtonField9)
+	ON_BN_CLICKED(IDOK2, &CTicTacToeDlg::OnSaveButton)
 END_MESSAGE_MAP()
 
 
@@ -112,17 +120,17 @@ BOOL CTicTacToeDlg::OnInitDialog()
 	SetIcon(m_hIcon, FALSE);		// Kleines Symbol verwenden
 
 	// TODO: Hier zusätzliche Initialisierung einfügen
-	m_buttons[0][0] = (CButton*)GetDlgItem(IDC_BUTTON1);
-	m_buttons[0][1] = (CButton*)GetDlgItem(IDC_BUTTON2);
-	m_buttons[0][2] = (CButton*)GetDlgItem(IDC_BUTTON3);
-	m_buttons[1][0] = (CButton*)GetDlgItem(IDC_BUTTON4);
-	m_buttons[1][1] = (CButton*)GetDlgItem(IDC_BUTTON5);
-	m_buttons[1][2] = (CButton*)GetDlgItem(IDC_BUTTON6);
-	m_buttons[2][0] = (CButton*)GetDlgItem(IDC_BUTTON7);
-	m_buttons[2][1] = (CButton*)GetDlgItem(IDC_BUTTON8);
-	m_buttons[2][2] = (CButton*)GetDlgItem(IDC_BUTTON9);
-	set_score(0,0);
-	return TRUE;  // TRUE zurückgeben, wenn der Fokus nicht auf ein Steuerelement gesetzt wird
+	v_Button[0][0] = (CButton*)GetDlgItem(IDC_BUTTON1);
+	v_Button[0][1] = (CButton*)GetDlgItem(IDC_BUTTON2);
+	v_Button[0][2] = (CButton*)GetDlgItem(IDC_BUTTON3);
+	v_Button[1][0] = (CButton*)GetDlgItem(IDC_BUTTON4);
+	v_Button[1][1] = (CButton*)GetDlgItem(IDC_BUTTON5);
+	v_Button[1][2] = (CButton*)GetDlgItem(IDC_BUTTON6);
+	v_Button[2][0] = (CButton*)GetDlgItem(IDC_BUTTON7);
+	v_Button[2][1] = (CButton*)GetDlgItem(IDC_BUTTON8);
+	v_Button[2][2] = (CButton*)GetDlgItem(IDC_BUTTON9);
+	m_controller->InitScore();
+	return TRUE;  
 }
 
 void CTicTacToeDlg::OnSysCommand(UINT nID, LPARAM lParam)
@@ -174,64 +182,70 @@ HCURSOR CTicTacToeDlg::OnQueryDragIcon()
 	return static_cast<HCURSOR>(m_hIcon);
 }
 
-void CTicTacToeDlg::SetButtonText(int x, int y, std::wstring_view text) const
+void CTicTacToeDlg::SetCharForField(size_t x, size_t y, std::string text) const
 {
-
-	m_buttons[x][y]->SetWindowText(text.data());
+		v_Button[x][y]->SetWindowText(text.data());
 }
-void CTicTacToeDlg::win(std::wstring_view current_player)const
+
+void CTicTacToeDlg::ShowWin(std::string current_player)const
 {
-	std::wstring message = std::wstring(current_player) + L" WIN!";
+	std::string message = std::format("{} WIN!", current_player);
 	AfxMessageBox(message.c_str());
-
 }
 
-void CTicTacToeDlg::draw()const { AfxMessageBox(_T("DRAW!")); }
+void CTicTacToeDlg::ShowDraw()const { AfxMessageBox("DRAW!"); }
 
-void CTicTacToeDlg::reset_view()const
+void CTicTacToeDlg::ResetView()const
 {
 	for (size_t i = 0; i < 3; i++) {
 		for (size_t j = 0; j < 3; j++) {
-			SetButtonText(i, j, L"");
+			SetCharForField(i, j, "");
 		}
 	}
 }
 
-void CTicTacToeDlg::set_score(int player_1_points, int  player_2_points)const
+void CTicTacToeDlg::UpdateScore(const Model::TicTacToeData& model)const
 {
+	std::string displayText = std::format("{} {}:\r\n{} {}:",
+		model.PlayerName1,  // Must be std::string or convertible
+		model.Player1PointCounter,
+		model.PlayerName2,
+		model.Player2PointCounter);
 
-	GetDlgItem(IDC_STATIC1)->SetWindowText((L"Spieler 1 Punkte: " + std::to_wstring(player_1_points) + L"  Spieler 2 Punkte: " + std::to_wstring(player_2_points)).c_str());
+	GetDlgItem(IDC_STATIC1)->SetWindowText(CString(displayText.c_str()));
 }
 
-void CTicTacToeDlg::OnBnClickedButton1() { m_controller->OnBnClickedButton(0, 0); }
-void CTicTacToeDlg::OnBnClickedButton2() { m_controller->OnBnClickedButton(0, 1); }
-void CTicTacToeDlg::OnBnClickedButton3() { m_controller->OnBnClickedButton(0, 2); }
-void CTicTacToeDlg::OnBnClickedButton4() { m_controller->OnBnClickedButton(1, 0); }
-void CTicTacToeDlg::OnBnClickedButton5() { m_controller->OnBnClickedButton(1, 1); }
-void CTicTacToeDlg::OnBnClickedButton6() { m_controller->OnBnClickedButton(1, 2); }
-void CTicTacToeDlg::OnBnClickedButton7() { m_controller->OnBnClickedButton(2, 0); }
-void CTicTacToeDlg::OnBnClickedButton8() { m_controller->OnBnClickedButton(2, 1); }
-void CTicTacToeDlg::OnBnClickedButton9() { m_controller->OnBnClickedButton(2, 2); }
+void CTicTacToeDlg::OnClickedButtonField1() { m_controller->OnClickedField(0, 0); }
+void CTicTacToeDlg::OnClickedButtonField2() { m_controller->OnClickedField(0, 1); }
+void CTicTacToeDlg::OnClickedButtonField3() { m_controller->OnClickedField(0, 2); }
+void CTicTacToeDlg::OnClickedButtonField4() { m_controller->OnClickedField(1, 0); }
+void CTicTacToeDlg::OnClickedButtonField5() { m_controller->OnClickedField(1, 1); }
+void CTicTacToeDlg::OnClickedButtonField6() { m_controller->OnClickedField(1, 2); }
+void CTicTacToeDlg::OnClickedButtonField7() { m_controller->OnClickedField(2, 0); }
+void CTicTacToeDlg::OnClickedButtonField8() { m_controller->OnClickedField(2, 1); }
+void CTicTacToeDlg::OnClickedButtonField9() { m_controller->OnClickedField(2, 2); }
 
-void CTicTacToeDlg::setController(const Controller::TicTacToe* const controller)
+void CTicTacToeDlg::SetController(const Controller::TicTacToe* const controller)
 {
 	m_controller = controller;
 }
 
-
-
-
-
-
-void CTicTacToeDlg::on_save_button()
+bool CTicTacToeDlg::ShowNameInputDlg(std::string &name1, std::string &name2) const
 {
-	m_controller->on_clicked_save_button();
-	std::wstring message = L" Spiel Gespeichert";
-	AfxMessageBox(message.c_str());
+	SetPlayerName dlg;
+	if (dlg.DoModal() == IDOK)
+	{
+		dlg.GetPlayerNames(name1, name2);
+		
+		return true;
+	}
+	return false;
 }
 
-void CTicTacToeDlg::OnBnClickedOk()
+void CTicTacToeDlg::OnSaveButton()
 {
-	// TODO: Fügen Sie hier Ihren Handlercode für Benachrichtigungen des Steuerelements ein.
-	CDialogEx::OnOK();
+
+	m_controller->OnClickedSaveButton();
+
+	AfxMessageBox(" Spiel Gespeichert");
 }

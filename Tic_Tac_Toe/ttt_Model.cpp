@@ -4,59 +4,60 @@
 #include "Tic_Tac_Toe.h"
 #include <fstream>
 #include <nlohmann/json.hpp>
+#include <iostream>
 using json = nlohmann::json;
 
 namespace Model
 {
-	void TicTacToeData::play_move(int x, int y)
+	void TicTacToeData::PlayMove(size_t x, size_t y)
 	{
-		buttons[x][y] = current_player;
-		button_pressed++;
-		
+		m_Button[x][y] = CurrentPlayer;
+		ButtonCounter++;
+
 	}
-	void TicTacToeData::change_player()
+	void TicTacToeData::ChangePlayer()
 	{
-		current_player = (current_player == 1) ? 2 : 1;
-	
+		CurrentPlayer = (CurrentPlayer == 1) ? 2 : 1;
+
 	}
 
-	std::wstring_view TicTacToeData::getCurrentPlayerFigure()
+	std::string TicTacToeData::GetCurrentPlayerFigure()
 	{
-		return (current_player == 1) ? L"X" : L"O";
+		return (CurrentPlayer == 1) ? "X" : "O";
 	}
-	std::wstring_view TicTacToeData::getCurrentPlayerFigureForWinDraw()
+	std::string TicTacToeData::GetCurrentPlayerFigureForWinDraw()
 	{
-		return (current_player == 1) ? L"Player 1" : L"Player 2";
+		return (CurrentPlayer == 1) ? "Player 1" : "Player 2";
 	}
-	bool TicTacToeData::check_win()
+	bool TicTacToeData::CheckWin()
 	{
 
 		for (size_t i = 0; i < 3; i++)
 		{
-			if ((buttons[i][0] == current_player && buttons[i][1] == current_player && buttons[i][2] == current_player) || // todo: .at()
-				(buttons[0][i] == current_player && buttons[1][i] == current_player && buttons[2][i] == current_player))
+			if ((m_Button[i][0] == CurrentPlayer && m_Button[i][1] == CurrentPlayer && m_Button[i][2] == CurrentPlayer) || // todo: .at()
+				(m_Button[0][i] == CurrentPlayer && m_Button[1][i] == CurrentPlayer && m_Button[2][i] == CurrentPlayer))
 			{
-				if (current_player == 1)
+				if (CurrentPlayer == 1)
 				{
-					player_1_points++;
+					Player1PointCounter++;
 				}
 				else
 				{
-					player_2_points++;
+					Player2PointCounter++;
 				}
 				return true;
 			}
 		}
-		if ((buttons[0][0] == current_player && buttons[1][1] == current_player && buttons[2][2] == current_player) ||
-			(buttons[0][2] == current_player && buttons[1][1] == current_player && buttons[2][0] == current_player))
+		if ((m_Button[0][0] == CurrentPlayer && m_Button[1][1] == CurrentPlayer && m_Button[2][2] == CurrentPlayer) ||
+			(m_Button[0][2] == CurrentPlayer && m_Button[1][1] == CurrentPlayer && m_Button[2][0] == CurrentPlayer))
 		{
-			if (current_player == 1)
+			if (CurrentPlayer == 1)
 			{
-				player_1_points++;
+				Player1PointCounter++;
 			}
 			else
 			{
-				player_2_points++;
+				Player2PointCounter++;
 			}
 			return true;
 		}
@@ -64,59 +65,78 @@ namespace Model
 
 	}
 
-	bool TicTacToeData::check_draw()
+	bool TicTacToeData::CheckDraw()
 	{
-		return (button_pressed == 9);
+		return (ButtonCounter == 9);
 	}
-	void TicTacToeData::reset_model()
+	void TicTacToeData::ResetModel()
 	{
-		
-		current_player = 0;
-		button_pressed = 0;
+
+		CurrentPlayer = 0;
+		ButtonCounter = 0;
 
 		for (size_t i = 0; i < 3; i++)
 		{
 			for (size_t j = 0; j < 3; j++)
 			{
-				buttons[i][j] = 0;
+				m_Button[i][j] = 0;
 			}
 		}
 	}
 
-
-
-
-	void TicTacToeData::save_game_data()
+	void TicTacToeData::SaveGame()
 	{
-
 		json game_data = {
-			{"button_pressed", button_pressed},
-			{"current_player", current_player},
-			{"player_1_points", player_1_points},
-			{"player_2_points", player_2_points},
-			{"buttons", json::array()} 
-		};
 
-		for (size_t x = 0; x < buttons.size(); ++x) {
+	{"buttons", json::array()},
+		{ "button_pressed", ButtonCounter },
+	{"current_player", CurrentPlayer},
+	{"player_1_points", Player1PointCounter},
+	{"player_2_points", Player2PointCounter},
+	{"Spieler_Name_1", PlayerName1},
+	{"Spieler_Name_2", PlayerName2}
+		};
+		for (size_t x = 0; x < m_Button.size(); ++x)
+		{
 			json row = json::array();
 
-			for (size_t y = 0; y < buttons.size(); ++y) {
-				row.push_back(buttons[x][y]); 
+			for (size_t y = 0; y < m_Button[x].size(); ++y)
+			{
+				row.push_back(m_Button[x][y]);
 			}
-			game_data["buttons"].push_back(row); 
+			game_data["buttons"].push_back(row);
 		}
-		std::ofstream output_file("save_game.json");
-	
-
+		std::ofstream output_file("save_game.json"); // Ihr Dateiname, möglicherweise tippen Sie hier "save_gae.json"
+		if (output_file.is_open()) {
+			output_file << game_data.dump(4); // 4 für indented JSON
+			output_file.close(); // Datei schließen
+		}
+		else {
+			std::cerr << "Fehler beim Öffnen der Datei!" << std::endl; // Fehlermeldung
+		}
 	}
-	void TicTacToeData::get_save_game_data()
+
+	void TicTacToeData::GetSaveFile()
 	{
 		std::ifstream get_file("save_game.json");
 		get_file >> game_data;
-		game_data.at("button_pressed").get_to(button_pressed);
-		game_data.at("current_player").get_to(current_player);
-		game_data.at("player_1_points").get_to(player_1_points);
-		game_data.at("player_2_points").get_to(player_2_points);
-		game_data.at("buttons").get_to(buttons);
+		get_file.close();
+
+		
+
+		/*std::string strName1, strName2;
+		game_data.at("Spieler_Name_1").get_to(PlayerName1);
+		game_data.at("Spieler_Name_2").get_to(PlayerName2);*/
+
+		auto buttons_json = game_data.at("buttons");
+		for (size_t x = 0; x < 3; ++x) {
+			for (size_t y = 0; y < 3; ++y) {
+				m_Button[x][y] = buttons_json.at(x).at(y).get<int>();
+			}
+		}
+		game_data.at("button_pressed").get_to(ButtonCounter);
+		game_data.at("current_player").get_to(CurrentPlayer);
+		game_data.at("player_1_points").get_to(Player1PointCounter);
+		game_data.at("player_2_points").get_to(Player2PointCounter);
 	}
-}
+};
